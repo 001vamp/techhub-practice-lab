@@ -438,9 +438,9 @@
       es: 'Ponga la flecha sobre el blanco. Presione el botón IZQUIERDO una vez.',
       ar: 'ضع السهم على الهدف. اضغط الزر الأيسر مرة واحدة.',
       tp: {
-        en: 'Slide 1 finger to put the arrow on the target. Then tap the pad one time.',
-        es: 'Deslice 1 dedo para poner la flecha sobre el blanco. Luego toque el panel una vez.',
-        ar: 'مرّر إصبعاً واحداً لتضع السهم على الهدف. ثم انقر على اللوحة مرة واحدة.'
+        en: 'Slide 1 finger to put the arrow on the target. Then tap lightly with 1 finger, or press the bottom-LEFT side of the pad.',
+        es: 'Deslice 1 dedo para poner la flecha sobre el blanco. Luego toque suavemente con 1 dedo o presione el lado inferior IZQUIERDO.',
+        ar: 'مرّر إصبعاً واحداً لتضع السهم على الهدف. ثم انقر بخفّة بإصبع واحد أو اضغط الجانب السفلي الأيسر من اللوحة.'
       }
     },
     instrSmall: {
@@ -478,9 +478,9 @@
       es: 'Ese fue el botón derecho. Esta vez use el botón IZQUIERDO.',
       ar: 'كان هذا الزر الأيمن. هذه المرة استخدم الزر الأيسر.',
       tp: {
-        en: 'That was a 2-finger tap (a right-click). This time, tap with just 1 finger.',
-        es: 'Eso fue un toque con 2 dedos (clic derecho). Esta vez toque con 1 solo dedo.',
-        ar: 'كانت هذه نقرة بإصبعين (زر أيمن). هذه المرة انقر بإصبع واحد فقط.'
+        en: 'That was a right-click (bottom-right corner or 2 fingers). To left-click, tap lightly with 1 finger or press the bottom-LEFT side.',
+        es: 'Eso fue un clic derecho (esquina inferior derecha o 2 dedos). Para hacer clic izquierdo, toque suavemente con 1 dedo o presione el lado inferior IZQUIERDO.',
+        ar: 'كانت هذه نقرة بالزر الأيمن (الزاوية السفلية اليمنى أو بإصبعين). للنقر الأيسر، انقر بخفّة بإصبع واحد أو اضغط الجانب السفلي الأيسر.'
       }
     },
     sub: { en: 'Target {n} of {t}', es: 'Blanco {n} de {t}', ar: 'الهدف {n} من {t}' },
@@ -905,6 +905,11 @@
       if (app) openWindow(app, e.detail === 0);
     });
 
+    s.on(root, 'contextmenu', function (e) {
+      e.preventDefault();
+      gentle(function () { api.pulseHint(L(api, L2.rightBtn)); });
+    });
+
     s.on(root, 'click', function (e) {
       if (!opened) return;
       if (e.target.closest('.m-window') || e.target.closest('.m-icon')) return;
@@ -942,9 +947,9 @@
       es: 'Ponga la flecha sobre una caja misteriosa. Presione el botón DERECHO una vez. (Panel táctil: toque con dos dedos).',
       ar: 'ضع السهم فوق صندوق غامض. اضغط الزر الأيمن مرة واحدة. (لوحة اللمس: انقر بإصبعين).',
       tp: {
-        en: 'Point at a mystery box. Tap the pad with 2 fingers at the same time.',
-        es: 'Ponga la flecha sobre una caja misteriosa. Toque el panel con 2 dedos al mismo tiempo.',
-        ar: 'ضع السهم فوق صندوق غامض. انقر على اللوحة بإصبعين في الوقت نفسه.'
+        en: 'Point at a mystery box. Tap with 2 fingers, or press the bottom-RIGHT corner of the pad.',
+        es: 'Ponga la flecha sobre una caja misteriosa. Toque con 2 dedos o presione la esquina inferior DERECHA del panel.',
+        ar: 'ضع السهم فوق صندوق غامض. انقر بإصبعين أو اضغط الزاوية السفلية اليمنى من اللوحة.'
       }
     },
     step1b: {
@@ -1013,9 +1018,9 @@
       es: 'Ese fue el botón izquierdo. Pruebe con el botón DERECHO sobre la caja.',
       ar: 'كان هذا الزر الأيسر. جرّب الزر الأيمن على الصندوق.',
       tp: {
-        en: 'That was a 1-finger tap. Try tapping the box with 2 fingers.',
-        es: 'Ese fue un toque con 1 dedo. Pruebe a tocar la caja con 2 dedos.',
-        ar: 'كانت هذه نقرة بإصبع واحد. جرّب النقر على الصندوق بإصبعين.'
+        en: 'That was a left-click (1-finger tap or bottom-left side). To right-click, tap with 2 fingers or press the bottom-RIGHT corner.',
+        es: 'Eso fue un clic izquierdo (toque con 1 dedo o lado inferior izquierdo). Para hacer clic derecho, toque con 2 dedos o presione la esquina inferior DERECHA.',
+        ar: 'كانت هذه نقرة يسرى (نقرة بإصبع واحد أو الجانب السفلي الأيسر). للنقر الأيمن، انقر بإصبعين أو اضغط الزاوية السفلية اليمنى.'
       }
     },
     offBox: {
