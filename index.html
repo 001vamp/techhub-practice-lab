@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tech Hub Holyoke Practice Lab, Module 1: mouse and keyboard basics. Practice games in English, Spanish and Arabic.">
+  <meta name="theme-color" content="#1F2A48">
+  <title>Tech Hub Practice Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C8432B'/%3E%3Cpath d='M32 12c-9 0-14 7-14 15v10c0 9 6 15 14 15s14-6 14-15V27c0-8-5-15-14-15z' fill='%23fff'/%3E%3Cpath d='M32 13v15' stroke='%23C8432B' stroke-width='3'/%3E%3Crect x='29.5' y='18' width='5' height='9' rx='2.5' fill='%23FFC63D'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="keyboard.css">
+</head>
+<body>
+  <a class="th-skip" href="#th-main" data-i18n="skipToActivity">Skip to the activity</a>
+
+  <header class="th-topbar" role="banner">
+    <div class="th-topbar-inner">
+      <a class="th-brand" href="#/" aria-label="Tech Hub Practice Lab, Home">
+        <span class="th-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="40" height="40"><rect width="64" height="64" rx="16" fill="currentColor"/><path d="M32 12c-9 0-14 7-14 15v10c0 9 6 15 14 15s14-6 14-15V27c0-8-5-15-14-15z" fill="#fff"/><path d="M32 13v15" stroke="#C8432B" stroke-width="3"/><rect x="29.5" y="18" width="5" height="9" rx="2.5" fill="#FFC63D"/></svg>
+        </span>
+        <span class="th-brand-text">
+          <span class="th-brand-name" data-i18n="appName">Tech Hub Practice Lab</span>
+          <span class="th-brand-sub" data-i18n="moduleName">Module 1: Mouse and keyboard basics</span>
+        </span>
+      </a>
+
+      <nav class="th-topbar-controls" aria-label="Settings">
+        <a class="th-navlink th-home-link" href="#/" hidden>
+          <span class="th-home-icon" data-icon="home" aria-hidden="true"></span><span class="th-home-label" data-i18n="home">Home</span>
+        </a>
+        <span class="th-star-chip" id="th-star-chip" aria-live="polite"><span class="th-star-chip-icon" data-icon="star" aria-hidden="true"></span><span class="th-star-chip-n">0 / 11</span></span>
+        <div class="th-lang" role="group" aria-label="Language" data-i18n-aria="languageLabel">
+          <button type="button" class="th-lang-btn" data-lang="en" lang="en">English</button>
+          <button type="button" class="th-lang-btn" data-lang="es" lang="es">Español</button>
+          <button type="button" class="th-lang-btn" data-lang="ar" lang="ar" dir="rtl">العربية</button>
+        </div>
+        <div class="th-device th-device--bar" role="group" aria-label="I am using a">
+          <button type="button" class="th-device-btn" data-device="mouse" aria-pressed="true"><span class="th-device-icon" aria-hidden="true"></span><span class="th-device-label">Mouse</span></button>
+          <button type="button" class="th-device-btn" data-device="trackpad" aria-pressed="false"><span class="th-device-icon" aria-hidden="true"></span><span class="th-device-label">Trackpad</span></button>
+        </div>
+        <button type="button" class="th-toggle th-guide-btn" id="th-guide-btn" aria-haspopup="dialog" aria-expanded="false">
+          <span class="th-toggle-icon" data-icon="trackpad" aria-hidden="true"></span>
+          <span class="th-toggle-label" data-i18n="trackpadGuide">Trackpad guide</span>
+        </button>
+        <button type="button" class="th-toggle" id="th-sound-toggle" aria-pressed="true">
+          <span class="th-toggle-icon" data-icon="sound-on" aria-hidden="true"></span>
+          <span class="th-toggle-label">Sound on</span>
+        </button>
+        <button type="button" class="th-toggle" id="th-terms-toggle" aria-pressed="false" hidden>
+          <span class="th-toggle-icon ltr-keep" aria-hidden="true">EN</span>
+          <span class="th-toggle-label" data-i18n="showEnTerms">Show English tech words</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="th-main" class="th-main" tabindex="-1">
+    <noscript>
+      <p class="th-noscript">Please turn on JavaScript to use the Practice Lab.</p>
+      <p class="th-noscript" lang="es">Por favor, active JavaScript.</p>
+      <p class="th-noscript" lang="ar" dir="rtl">يرجى تفعيل JavaScript.</p>
+    </noscript>
+  </main>
+
+  <footer class="th-footer"><p data-i18n="footer">Your progress is saved on this computer.</p></footer>
+
+  <div id="th-modal-root"></div>
+  <canvas id="th-confetti" class="th-confetti" aria-hidden="true"></canvas>
+  <div id="th-announcer" class="th-sr-only" aria-live="polite" role="status"></div>
+
+  <script src="i18n.js"></script>
+  <script src="mouse-levels.js"></script>
+  <script src="keyboard-levels.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
